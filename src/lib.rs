@@ -45,7 +45,7 @@ impl SnapshotCommand for CreateSnapshotCommand {
             path: self.path.clone(),
         })
     }
-    
+
     fn undo(&self) -> Result<(), String> {
         println!("Undoing snapshot creation");
         Ok(())
@@ -75,7 +75,7 @@ impl SnapshotCommand for DeleteSnapshotCommand {
             path: "".to_string(),
         })
     }
-    
+
     fn undo(&self) -> Result<(), String> {
         println!("Undoing snapshot deletion");
         Ok(())
@@ -92,7 +92,10 @@ pub struct PreUpdateSnapshotFactory;
 
 impl SnapshotFactory for PreUpdateSnapshotFactory {
     fn create_snapshot(&self, description: &str, path: &str) -> Box<dyn SnapshotCommand> {
-        Box::new(CreateSnapshotCommand::new(&format!("Pre-update: {}", description), path))
+        Box::new(CreateSnapshotCommand::new(
+            &format!("Pre-update: {}", description),
+            path,
+        ))
     }
 }
 
@@ -101,7 +104,10 @@ pub struct ManualSnapshotFactory;
 
 impl SnapshotFactory for ManualSnapshotFactory {
     fn create_snapshot(&self, description: &str, path: &str) -> Box<dyn SnapshotCommand> {
-        Box::new(CreateSnapshotCommand::new(&format!("Manual: {}", description), path))
+        Box::new(CreateSnapshotCommand::new(
+            &format!("Manual: {}", description),
+            path,
+        ))
     }
 }
 
@@ -112,21 +118,22 @@ pub struct SnapshotManager {
 
 impl SnapshotManager {
     pub fn new() -> Self {
-        Self {
-            snapshots: vec![],
-        }
+        Self { snapshots: vec![] }
     }
-    
-    pub fn execute_command(&mut self, command: Box<dyn SnapshotCommand>) -> Result<Snapshot, String> {
+
+    pub fn execute_command(
+        &mut self,
+        command: Box<dyn SnapshotCommand>,
+    ) -> Result<Snapshot, String> {
         let snapshot = command.execute()?;
         self.snapshots.push(snapshot.clone());
         Ok(snapshot)
     }
-    
+
     pub fn list_snapshots(&self) -> &Vec<Snapshot> {
         &self.snapshots
     }
-    
+
     pub fn cleanup_old_snapshots(&mut self, retention: usize) -> Result<(), String> {
         if self.snapshots.len() > retention {
             self.snapshots.truncate(retention);
@@ -138,14 +145,14 @@ impl SnapshotManager {
 #[cfg(test)]
 mod tests {
     use super::*;
-    
+
     #[test]
     fn test_command_pattern() {
         let command = CreateSnapshotCommand::new("Test", "/btrfs");
         let result = command.execute();
         assert!(result.is_ok());
     }
-    
+
     #[test]
     fn test_factory_pattern() {
         let factory = PreUpdateSnapshotFactory;
@@ -153,7 +160,7 @@ mod tests {
         let result = command.execute();
         assert!(result.is_ok());
     }
-    
+
     #[test]
     fn test_snapshot_manager() {
         let mut manager = SnapshotManager::new();
@@ -162,7 +169,7 @@ mod tests {
         assert!(result.is_ok());
         assert_eq!(manager.list_snapshots().len(), 1);
     }
-    
+
     #[test]
     fn test_cleanup() {
         let mut manager = SnapshotManager::new();
