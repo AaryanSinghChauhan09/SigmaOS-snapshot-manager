@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 // SigmaOS Snapshot Manager CLI
 use sigmaos_snapshot_manager::{
     ManualSnapshotFactory, PreUpdateSnapshotFactory, SnapshotFactory, SnapshotManager,

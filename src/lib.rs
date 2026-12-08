@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 // SigmaOS Snapshot Manager - BTRFS snapshot lifecycle management
 // OOPS Principles: Command, Factory patterns
 // Design Patterns: Command, Factory
