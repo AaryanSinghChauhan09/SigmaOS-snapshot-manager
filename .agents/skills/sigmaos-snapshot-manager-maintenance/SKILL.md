@@ -1,6 +1,6 @@
 ---
 name: sigmaos-snapshot-manager-maintenance
-description: Maintain SigmaOS-snapshot-manager (system): BTRFS snapshot lifecycle management with Command, Factory, Singleton patterns
+description: "Maintain SigmaOS-snapshot-manager (system): BTRFS snapshot lifecycle management with Command, Factory, Singleton patterns"
 ---
 
 # SigmaOS-snapshot-manager Maintenance & Parity Skill
