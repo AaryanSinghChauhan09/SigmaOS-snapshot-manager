@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-snapshot-manager
 - **Description:** BTRFS snapshot lifecycle management with Command, Factory, Singleton patterns
-- **Implementation:** Rust crate — 2 source file(s), ~225 LOC
+- **Implementation:** Rust — 2 source file(s), ~225 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** stable
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs: fix AGENTS.md title component name (2026-12-20)
