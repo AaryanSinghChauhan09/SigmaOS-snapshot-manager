@@ -4,7 +4,7 @@ BTRFS snapshot lifecycle management with Command, Factory, Singleton patterns
 
 ## Overview
 
-`SigmaOS-snapshot-manager` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-snapshot-manager` — BTRFS snapshot lifecycle management with Command, Factory, Singleton patterns. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
