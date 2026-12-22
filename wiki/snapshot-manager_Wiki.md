@@ -6,7 +6,7 @@ BTRFS snapshot lifecycle management with Command, Factory, Singleton patterns
 
 SigmaOS-snapshot-manager is a SigmaOS component. **Language:** rust · **Category:** System Services
 
-**Provides:** `btrfs-snapshots` `rollback` `snapshot-lifecycle`
+**Provides:** `btrfs-snapshots`, `rollback`, `snapshot-lifecycle`
 
 **Depends on:** (none)
 
